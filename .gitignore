@@ -1,0 +1,23 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# секреты: в репозиторий попадает только .env.example
+.env
+.env*
+!.env.example
+.vercel/
+
+# результаты тестов
+test-results/
+playwright-report/
+
+# рабочие файлы постановки задачи, не для публичного репозитория
+TASK.md
+FINAL_REPORT.md
+run.log
+*.log
+.DS_Store
+test-results-screens/
