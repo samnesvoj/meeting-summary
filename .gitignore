@@ -21,3 +21,9 @@ run.log
 *.log
 .DS_Store
 test-results-screens/
+
+# служебные файлы работы
+TASK.md
+FINAL_REPORT.md
+run.log
+test-results-screens/

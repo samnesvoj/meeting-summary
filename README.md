@@ -20,9 +20,10 @@ npm run dev                  # http://localhost:3000
 
 | Переменная | По умолчанию | Назначение |
 |---|---|---|
-| `LLM_PROVIDER` | `anthropic` | `anthropic` или `openai` |
+| `LLM_PROVIDER` | `anthropic` | `anthropic`, `openai` или `compatible` (любой OpenAI-совместимый шлюз) |
+| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | нет | нужны только для `compatible` |
 | `ANTHROPIC_API_KEY` | — | ключ Anthropic |
-| `ANTHROPIC_MODEL` | `claude-opus-5-6` | подходят также `claude-sonnet-5-6`, `claude-haiku-5-5` |
+| `ANTHROPIC_MODEL` | `claude-haiku-5-5` | самая дешёвая; подходят также `claude-sonnet-5-6`, `claude-opus-5-6` |
 | `OPENAI_API_KEY` | — | ключ OpenAI |
 | `OPENAI_MODEL` | `gpt-6-luna` | модель с поддержкой Structured Outputs |
 | `DEMO_ENABLED` | `true` | `false` выключает обращения к модели |

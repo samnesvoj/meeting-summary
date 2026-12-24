@@ -120,11 +120,11 @@ describe("успешный ответ", () => {
     await send(transcript);
 
     const { body, headers } = sentToModel();
-    expect(body.model).toBe("claude-opus-5-6");
+    expect(body.model).toBe("claude-haiku-5-5");
     expect(body.max_tokens).toBe(8000);
     expect(body.output_config.format.type).toBe("json_schema");
-    expect(body.fallbacks).toBe("default");
-    expect(headers.get("anthropic-beta")).toContain("server-side-fallback-2026-07-01");
+    expect(body.fallbacks).toBeUndefined(); // у Haiku резервный режим не используется
+    expect(headers.get("anthropic-beta")).toBeNull();
     expect(JSON.parse(body.messages[0].content)).toEqual({ transcript });
     expect(body.system).not.toContain("взлом");
   });

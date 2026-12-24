@@ -2,10 +2,16 @@ import { SummarySchema, type MeetingSummary } from "@/lib/schema";
 import type { ModelConfig } from "./config";
 import { errors } from "./errors";
 import { askAnthropic } from "./providers/anthropic";
+import { askCompatible } from "./providers/compatible";
 import { askOpenAI } from "./providers/openai";
 
 export async function summarize(config: ModelConfig, transcript: string): Promise<MeetingSummary> {
-  const ask = config.provider === "openai" ? askOpenAI : askAnthropic;
+  const ask =
+    config.provider === "openai"
+      ? askOpenAI
+      : config.provider === "compatible"
+        ? askCompatible
+        : askAnthropic;
   return parseModelOutput(await ask(config, transcript));
 }
 
